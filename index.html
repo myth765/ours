@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For one person only ♥</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#482538;--red:#b62f50;--paper:#fff9ef}
+body{margin:0;background:radial-gradient(#b7836825 .85px,transparent 1px) 0 0/15px 15px,var(--paper);color:var(--ink);font:17px/1.55 'Segoe UI',sans-serif}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none;padding:10px 15px;font-weight:600;font-size:15px;border-radius:40px}
+button:hover{background:#f9e1dc}
+button:active{transform:translateY(2px)}
+.primary{background:var(--red);color:white;padding:15px 27px;box-shadow:0 4px #802039}
+.primary:hover{background:#a12245}
+h1,h2,h3,p{margin:0 0 18px}
+h1,h2,h3{font:normal clamp(40px,5vw,70px)/1.04 Georgia,serif;letter-spacing:-.045em}
+i{color:var(--red)}
+small{display:block;letter-spacing:.22em;text-transform:uppercase;font-size:11px;font-weight:bold;color:var(--red);margin-bottom:18px}
+#gate{display:grid;min-height:100svh;place-items:center;text-align:center;padding:42px 20px;background:radial-gradient(ellipse at center,transparent 40%,#ffccc670)}
+#gate form{max-width:470px;width:100%}
+#gate h1{font-size:clamp(44px,5.6vw,74px)}
+#gate label{display:block;font-size:15px;margin:20px 0 12px}
+input,textarea{background:#fffef9;border:1px solid #cfaaa4;padding:13px 14px;border-radius:10px;width:100%}
+#gate input,#gate button{max-width:350px;width:100%}
+#gate input{text-align:center;font-weight:600;letter-spacing:.08em}
+#gate button{margin-top:14px}
+#error{font-size:14px;color:#a72042;min-height:24px;margin:14px 0 0}
+.envelope{width:min(275px,70vw);margin-bottom:15px;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 10px 8px #7831321a)}
+@keyframes float{50%{transform:translateY(-7px) rotate(3deg)}}
+main{width:min(1080px,92%);margin:auto;overflow-wrap:anywhere}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between}
+header,footer{padding:18px 0;border-bottom:1px dashed #d4b4a9}
+header b{font:italic bold 25px Georgia;color:var(--red)}
+nav button[aria-pressed=true]{background:#f8dbd8;color:#992441}
+section{padding:55px 0;text-align:center;animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+#home{display:grid;grid-template-columns:1fr 1fr;text-align:left;align-items:center;gap:6%;padding:80px 4%}
+#home h1{font-size:clamp(56px,7.8vw,106px)}
+#home p{max-width:360px;margin:25px 0 30px}
+figure{margin:0;background:#fffefb;padding:15px 15px 22px;box-shadow:0 14px 29px #56233718,0 2px 5px #56233724;transform:rotate(4deg);position:relative;text-align:center}
+figure:before{content:"";position:absolute;top:-16px;left:33%;width:34%;height:37px;transform:rotate(-9deg);background:repeating-linear-gradient(45deg,#f4abaabf 0 6px,#ffcdccbd 6px 12px)}
+figure svg,figure img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+figcaption,.script{font:italic 24px Georgia;margin-top:16px;color:var(--red)}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:60px 12px 35px}
+#cards figure{transform:rotate(-2deg);padding:12px 12px 24px}
+#cards figure:nth-child(even){transform:rotate(2deg)}
+#cards figure p{white-space:pre-wrap;font-size:15px;margin:10px 6px 0}
+#letter article{background:repeating-linear-gradient(transparent 0 35px,#c6afb050 35px 36px),#fffefa;box-shadow:0 8px 40px #57232d14;text-align:left;padding:36px 7%;max-width:680px;margin:10px auto 32px;border-top:5px solid var(--red);font:20px/36px Georgia}
+#letter p{white-space:pre-wrap;margin:0}
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:450px;margin:25px auto}
+#board button{aspect-ratio:1;border-radius:14px;background:repeating-linear-gradient(45deg,#ae3552 0 5px,#b93c59 5px 10px);color:#ffe0d6;font-size:clamp(24px,5vw,38px);border:4px solid white;box-shadow:0 2px 6px #55233330;padding:0}
+#board button.open{background:white}
+#board button.matched{background:#ffded4}
+footer{border:0;border-top:1px dashed #d4b4a9;font-size:14px;padding-bottom:32px}
+dialog{color:inherit;background:var(--paper);width:min(580px,96%);border:0;border-radius:18px;padding:24px}
+dialog::backdrop{background:#31203299}
+dialog label{display:block;margin-bottom:12px;font-size:15px}
+dialog input,textarea{display:block;margin:5px 0}
+fieldset{border:1px dashed #c69691;margin:16px 0;min-width:0;border-radius:12px}
+dialog img{width:75px}
+@media(max-width:720px){
+header{flex-direction:column;gap:8px;padding:11px 0}
+nav button{font-size:13px;padding:9px}
+#home,#cards{grid-template-columns:1fr;gap:50px;text-align:center;padding:36px 5%}
+#home p{margin:18px auto 22px}
+#cards{margin:10px 0}
+figure{width:min(100%,390px);margin:auto}
+section{padding:36px 0}
+footer{flex-wrap:wrap;justify-content:center}
+#letter article{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#welcome{padding:65px 10px;min-height:70vh;background:radial-gradient(ellipse,#fbded4,transparent 66%)}
+#welcome h1{font-size:clamp(56px,8vw,96px)}.welcome-heart{font-size:90px;color:#b62f50;animation:float 3s infinite}
+body:has(#welcome:not([hidden])) header,body:has(#welcome:not([hidden])) footer{visibility:hidden}
+#scrapbook{perspective:1400px;margin:35px auto 22px;width:min(560px,100%);position:relative;filter:drop-shadow(0 18px 20px #48253822)}
+#scene{position:relative;min-height:510px;border-radius:3px 20px 20px 3px;background:#e9d7b9;padding:25px 30px 28px;border-left:11px solid #8b4b59;box-shadow:inset 7px 0 9px #754b3322,5px 4px 0 #d5c3a4,10px 8px 0 #f7e6c8;transform-origin:left center}
+#scene:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;background:radial-gradient(#856944 1px,transparent 1px) 0 0/9px 11px}
+#scene.flipping{animation:turn .85s ease both}
+@keyframes turn{0%{transform:rotateY(-65deg);opacity:.2}100%{transform:rotateY(0);opacity:1}}
+#scene small{margin:0 0 15px}#scene h3{font:italic 28px Georgia;margin-bottom:18px}
+#scene figure{width:80%;transform:rotate(-3deg);padding:10px 10px 20px;animation:arrive 1.2s ease both}
+#scene figure:before{background:#c2a5bdb5}
+#scene img{aspect-ratio:4/5;object-fit:contain;background:#f4ece3;max-height:330px}
+#scene figcaption{font:italic 19px/1.4 Georgia;min-height:50px}
+#scene .stamp{position:absolute;right:10px;top:45%;border:1px solid #a04759;color:#a04759;transform:rotate(12deg);border-radius:50%;padding:10px;font:12px Georgia}
+@keyframes arrive{from{transform:translateY(35px) rotate(5deg);opacity:0}to{transform:rotate(-3deg);opacity:1}}
+.playback{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:30px}.playback label{flex-basis:100%;font-size:12px;margin-top:12px}.playback select{margin-left:10px;padding:7px;border:1px solid #cfaaa4;background:#fff9ef;border-radius:8px;color:var(--ink);max-width:60%}
+@media(max-width:600px){#scene{padding:20px 10px;min-height:450px}#scene figure{width:84%}#scene img{max-height:290px}#scene .stamp{right:0;padding:5px;font-size:10px}#album h2{font-size:42px}#scrapbook{width:94%}}
+@media(prefers-reduced-motion:reduce){#scene.flipping,#scene figure{animation:none}}
+</style>
+<div id="gate">
+<form id="unlock">
+<svg class="envelope" viewBox="0 0 300 192" aria-hidden="true">
+<g fill="#e1a143"><path id="star" d="M32 19q0 18 13 18-13 0-13 18 0-18-13-18 13 0 13-18"/><use href="#star" x="232" y="96"/><use href="#star" transform="translate(223 -6) scale(.73)"/></g>
+<g transform="rotate(-8 150 105)" stroke="#943749" stroke-width="2.2" stroke-linejoin="round">
+<path fill="#ee9194" d="M52 66 143 9Q150 4 157 9L248 66v105H52Z"/>
+<rect x="69" y="33" width="162" height="112" fill="#fffdf3" rx="5"/>
+<path d="M88 53h73M88 64h120M88 75h98" stroke="#e7b0ac"/>
+<path fill="#ffc5bb" d="M52 66l98 60 98-60v105H52Z"/>
+<path fill="#ffdad0" d="M52 171l88-64q10-7 20 0l88 64Z"/>
+<circle cx="150" cy="113" r="21" fill="#bd3550"/>
+<path fill="#ffe0c9" stroke="none" d="M150 126c-29-19-8-30 0-18 8-12 29-1 0 18"/>
+</g><path fill="#c53253" d="M258 71c-21-20-5-26 2-16 11-9 18 6-2 16M19 143c-14-12-6-21 0-13 9-7 13 4 0 13"/>
+</svg>
+<small>Private delivery &nbsp; / &nbsp; 2026</small>
+<h1>For your <i>eyes only.</i></h1>
+<label for="name">Enter your full name in CAPITAL LETTERS</label>
+<input id="name" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="YOUR FULL NAME" required>
+<button class="primary">Open my letter &nbsp; ♡</button>
+<p role="alert" id="error"></p>
+</form></div>
+<main hidden id="book">
+<header><b>Us, 2026 ♡</b><nav><button data-go="home">Home</button><button data-go="album">Memories</button><button data-go="game">Play</button><button data-go="letter">Letter</button></nav></header>
+<section hidden id="welcome"><div class="welcome-heart">♥</div><small>There she is. My favourite person.</small><h1>That’s my <i>Baby.</i></h1><p>Mrs Phiri, I made a little something for you.<br>A whole year of us, tucked into these pages.</p><button class="primary" data-go="home">Come on in, Baby &nbsp; →</button><p class="script">with all my love, Bernard</p></section><section id="home">
+<div><small>For my Baby, Mrs Phiri</small><h1>Our year<br><i>in love.</i></h1>
+<p id="intro"></p>
+<button class="primary" data-go="album">Turn the page &nbsp; →</button></div>
+<figure><div id="cover"></div><figcaption>you + me, 2026</figcaption></figure>
+</section>
+<section hidden id="album"><small>01 &nbsp; / &nbsp; Our little scrapbook</small><h2>Moments I’d <i>keep forever.</i></h2><div id="scrapbook"><div id="scene"></div></div><div class="playback"><button id="prev" aria-label="Previous memory">←</button><button id="pause">Pause</button><button id="next" aria-label="Next memory">→</button><span id="pagecount" aria-live="polite"></span><label>Jump to a memory <select id="jump"></select></label></div><div id="cards" hidden></div><button class="primary" data-go="game">Play a little game &nbsp; →</button></section>
+<section hidden id="game"><small>02 &nbsp; / &nbsp; A game for you</small><h2>A perfect <i>match.</i></h2><p>Flip two hearts at a time. Find all six pairs for a surprise.</p><div id="board"></div><p id="score" aria-live="polite"></p><button id="reset">↻ Shuffle</button><button data-go="letter" class="primary">Read my letter →</button></section>
+<section hidden id="letter"><small>03 &nbsp; / &nbsp; With all my love</small><article><p id="note"></p><p id="signature" class="script"></p></article><button data-go="home">Back to the beginning ♡</button></section>
+<footer><span>From Bernard, for his Baby ♥</span><button id="edit">Personalize & save</button></footer>
+</main>
+<dialog id="editor"><form id="custom"><div class="row"><h3>Our story</h3><button type="button" id="close">Close</button></div><p>Photos stay on this device. Download a copy to keep your changes before closing this page.</p><div id="fields"></div><button type="button" id="add">+ Add a memory</button><hr><button class="primary">Apply changes</button><button type="button" id="save">Download gift</button><button type="button" id="backup">Save editable copy</button><p role="status" id="status"></p></form></dialog>
+<script type="application/json" id="data">{"gift":true,"intro":"Baby, this is our little corner of 2026. Every photograph holds a bit of the year you made unforgettable.","cover":"photo-35.jpg","memories":[{"image":"photo-0.jpg","title":"18 July 2026","body":"My favourite place is beside you."},{"image":"photo-1.jpg","title":"7 August 2026","body":"Another little piece of our story."},{"image":"photo-2.jpg","title":"7 August 2026","body":"Baby, I’d choose you again."},{"image":"photo-3.jpg","title":"7 August 2026","body":"The smile I kept looking forward to."},{"image":"photo-4.jpg","title":"7 August 2026","body":"An ordinary moment. My favourite person."},{"image":"photo-5.jpg","title":"7 August 2026","body":"You made this year feel like home."},{"image":"photo-8.jpg","title":"5 September 2026","body":"My favourite place is beside you."},{"image":"photo-9.jpg","title":"5 September 2026","body":"Another little piece of our story."},{"image":"photo-10.jpg","title":"5 September 2026","body":"Baby, I’d choose you again."},{"image":"photo-11.jpg","title":"11 September 2026","body":"The smile I kept looking forward to."},{"image":"photo-14.jpg","title":"9 November 2026","body":"An ordinary moment. My favourite person."},{"image":"photo-18.jpg","title":"9 November 2026","body":"You made this year feel like home."},{"image":"photo-19.jpg","title":"9 November 2026","body":"My favourite place is beside you."},{"image":"photo-20.jpg","title":"9 November 2026","body":"Another little piece of our story."},{"image":"photo-21.jpg","title":"9 November 2026","body":"Baby, I’d choose you again."},{"image":"photo-23.jpg","title":"9 November 2026","body":"The smile I kept looking forward to."},{"image":"photo-24.jpg","title":"9 November 2026","body":"An ordinary moment. My favourite person."},{"image":"photo-26.jpg","title":"9 November 2026","body":"You made this year feel like home."},{"image":"photo-27.jpg","title":"9 November 2026","body":"My favourite place is beside you."},{"image":"photo-28.jpg","title":"9 November 2026","body":"Another little piece of our story."},{"image":"photo-30.jpg","title":"9 November 2026","body":"Baby, I’d choose you again."},{"image":"photo-32.jpg","title":"9 November 2026","body":"The smile I kept looking forward to."},{"image":"photo-33.jpg","title":"9 November 2026","body":"An ordinary moment. My favourite person."},{"image":"photo-35.jpg","title":"10 November 2026","body":"You made this year feel like home."},{"image":"photo-37.jpg","title":"10 November 2026","body":"My favourite place is beside you."},{"image":"photo-38.jpg","title":"10 November 2026","body":"Another little piece of our story."},{"image":"photo-39.jpg","title":"10 November 2026","body":"Baby, I’d choose you again."},{"image":"photo-40.jpg","title":"10 November 2026","body":"The smile I kept looking forward to."},{"image":"photo-41.jpg","title":"10 November 2026","body":"An ordinary moment. My favourite person."},{"image":"photo-43.jpg","title":"10 November 2026","body":"You made this year feel like home."},{"image":"photo-44.jpg","title":"10 November 2026","body":"My favourite place is beside you."},{"image":"photo-46.jpg","title":"10 November 2026","body":"Another little piece of our story."},{"image":"photo-47.jpg","title":"10 November 2026","body":"Baby, I’d choose you again."},{"image":"photo-48.jpg","title":"10 November 2026","body":"The smile I kept looking forward to."},{"image":"photo-49.jpg","title":"10 November 2026","body":"An ordinary moment. My favourite person."},{"image":"photo-50.jpg","title":"10 November 2026","body":"You made this year feel like home."},{"image":"photo-52.jpg","title":"10 November 2026","body":"My favourite place is beside you."},{"image":"photo-53.jpg","title":"10 November 2026","body":"Another little piece of our story."},{"image":"photo-54.jpg","title":"10 November 2026","body":"Baby, I’d choose you again."},{"image":"photo-55.jpg","title":"10 November 2026","body":"The smile I kept looking forward to."},{"image":"photo-56.jpg","title":"10 November 2026","body":"An ordinary moment. My favourite person."},{"image":"photo-58.jpg","title":"10 November 2026","body":"You made this year feel like home."},{"image":"photo-60.jpg","title":"10 November 2026","body":"My favourite place is beside you."},{"image":"photo-61.jpg","title":"10 November 2026","body":"Another little piece of our story."},{"image":"photo-62.jpg","title":"10 November 2026","body":"Baby, I’d choose you again."},{"image":"photo-64.jpg","title":"10 November 2026","body":"The smile I kept looking forward to."},{"image":"photo-65.jpg","title":"10 November 2026","body":"An ordinary moment. My favourite person."},{"image":"photo-67.jpg","title":"10 November 2026","body":"You made this year feel like home."},{"image":"photo-68.jpg","title":"10 November 2026","body":"My favourite place is beside you."},{"image":"photo-69.jpg","title":"10 November 2026","body":"Another little piece of our story."},{"image":"photo-70.jpg","title":"10 November 2026","body":"Baby, I’d choose you again."},{"image":"photo-71.jpg","title":"10 November 2026","body":"The smile I kept looking forward to."},{"image":"photo-72.jpg","title":"10 November 2026","body":"An ordinary moment. My favourite person."},{"image":"photo-73.jpg","title":"10 November 2026","body":"You made this year feel like home."},{"image":"photo-74.jpg","title":"10 November 2026","body":"My favourite place is beside you."},{"image":"photo-76.jpg","title":"10 November 2026","body":"Another little piece of our story."},{"image":"photo-77.jpg","title":"10 November 2026","body":"Baby, I’d choose you again."},{"image":"photo-78.jpg","title":"10 November 2026","body":"The smile I kept looking forward to."},{"image":"photo-79.jpg","title":"10 November 2026","body":"An ordinary moment. My favourite person."},{"image":"photo-80.jpg","title":"10 November 2026","body":"You made this year feel like home."},{"image":"photo-81.jpg","title":"10 November 2026","body":"My favourite place is beside you."},{"image":"photo-82.jpg","title":"10 November 2026","body":"Another little piece of our story."},{"image":"photo-83.jpg","title":"10 November 2026","body":"Baby, I’d choose you again."},{"image":"photo-84.jpg","title":"17 December 2026","body":"The smile I kept looking forward to."},{"image":"photo-85.jpg","title":"27 October 2026","body":"An ordinary moment. My favourite person."}],"note":"Dear Mrs Phiri,\n\nI tried to pick my favourite thing about 2026. I kept coming back to the ordinary days. The ones where nothing big happened and I still went to sleep smiling because of you.\n\nBaby, 2026 was nothing like I expected. I thought it would be another ordinary, boring year. Everything changed the day I met you in class. You could have ignored me, but you chose to talk to me, and that small moment set everything in motion. The first time I laid eyes on you, I remember thinking, “What a beautiful woman.” I could hardly believe how pretty you were. I still remember your face that day.\n\nI told myself I probably wouldn’t meet you again, let alone end up with someone as special as you. But day after day, we kept finding our way back to one another. I remember sharing your phone for that online pathology class. I was so happy to be beside you that I could barely focus on what was being taught. All I could think about was you.\n\nThose little conversations became the best parts of my day. I started looking forward to seeing you, waiting for another chance to hear your voice and make you smile. I didn’t even realise how deeply I was falling until I caught myself feeling jealous when someone else had your attention, like that time my friend interrupted us. I didn’t know what to do with that feeling then. I just knew I wanted more time with you.\n\nYour beautiful, warm smile. Your pretty eyes. Your gorgeous face, your sweet laughter, and your kind heart. The way being near you made me feel. I didn’t want to lose any of it. Before I knew it, you had become the person who made my days worth waking up for. I kept taking pictures of you so I could treasure those moments, but even the pictures weren’t enough. I wanted a life with the woman in them.\n\nWhen you said yes to dating me on July 15, it became one of the happiest days of my life. I wouldn’t trade that moment for anything.\n\nWe have made so many memories this year and felt so much together. The year I expected to be boring became one of the best years of my life. Not simply because I entered medical school or passed second year, but because I met you, and you became everything to me.\n\nYou are my best friend, my partner in crime, and the person I want beside me through pain and joy, through victories and failures. My soulmate. You are everything I could dream of, Baby, and the only person I want to grow old with. No one else.\n\nI am so grateful to God for bringing such an angel into my life. I pray that He keeps us together. You mean more to me than I can put into words, and loving you makes me want to become the best version of myself, someone who can make you the happiest woman in the world.\n\nAs we leave 2026 and enter 2027, I pray that we keep ending each year together and stepping into the next with God beside us, guiding us. May we face our disagreements and problems together, keep learning to understand one another, and keep our love glowing.\n\nI want us to graduate from medical school together, become successful together, build a home, raise a family, and grow old side by side. Just you and me.\n\nBERNARD PHIRI and ELIZABETH MAWISO.\nMr and Mrs Phiri.\n\nThere is no one I would rather live this life with than you, my one and only love. I believe you feel it too, Baby.\n\nI love you.","signature":"Always yours ♥\nBernard","prize":"You won a date with me! You pick the snacks, I’ll plan the rest. ♥"}</script>
+<script>
+const $=id=>document.getElementById(id), original=document.documentElement.outerHTML;
+let d=JSON.parse($('data').textContent),draft;
+function art(n){
+const [a,b,c]=[['#252451','#ea8593','#332746'],['#e26970','#ffd895','#883e56'],['#365580','#b2cddd','#243859'],['#815882','#ffb9a2','#583455']][n%4];
+let stars='',flowers='';
+for(let j=0;j<66;j++){
+let x=(j*173)%400,y=(j*j*71+17)%266;
+stars+='<path transform="translate('+x+' '+y+') scale('+(j%7===0?1:.3)+')" d="M0 -6Q0 0 5 0Q0 0 0 6Q0 0 -5 0Q0 0 0 -6" fill="#ffebbc"/>';
+let h=10+(j*31)%55;
+flowers+='<g transform="translate('+x+' '+(405-(j*37)%46)+') rotate('+(j%41-20)+')"><path stroke="'+c+'" stroke-width="3" d="M0 0v-'+h+'"/><circle cy="-'+h+'" r="'+(2+j%4)+'" fill="'+['#f9b4ad','#ffde91','#fff2dc'][j%3]+'"/></g>';
+}
+function cat(x,s,color){
+return '<g transform="translate('+x+' 345) scale('+s+')" fill="'+color+'"><path stroke="'+color+'" stroke-width="13" stroke-linecap="round" fill="none" d="M0 -10Q-40 10-73 -9T-116 -8"/><path d="M-40 0Q-49 -37-23 -76Q-45 -88-35 -135L-12 -116Q0 -120 12 -116L35 -135Q45 -89 23 -76Q49 -37 40 0Z"/></g>'
+}
+return `<svg viewBox="0 0 400 400" role="img" aria-label="Two cats cuddling beneath a sky full of stars">
+<defs><linearGradient id="sky${n}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".74" stop-color="${b}"/><stop offset="1" stop-color="#ffda96"/></linearGradient></defs>
+<rect width="400" height="400" fill="url(#sky${n})"/>${stars}
+<circle cx="${n%2?108:285}" cy="97" r="60" fill="#fff3bc" opacity=".12"/><circle cx="${n%2?108:285}" cy="97" r="42" fill="#fff2bf"/>
+<path fill="${c}" opacity=".45" d="M0 245Q80 215 200 273T400 225V400H0Z"/>
+<path fill="${c}" opacity=".78" d="M0 292Q92 230 247 286T400 257V400H0Z"/>
+<path fill="${c}" d="M0 346Q220 276 400 342V400H0Z"/>
+${cat(161,1.14,'#201c36')}<g transform="translate(400 0) scale(-1 1)">${cat(165,.97,'#ffdeb0')}</g>
+<path fill="#ff9390" d="M198 186c-42-30-11-45 0-26 12-19 42-4 0 26"/>${flowers}</svg>`
+}
+function picture(el,src,n){
+el.replaceChildren();
+if(src){let im=new Image();im.src=src;im.alt='Our photo';el.append(im)}
+else el.innerHTML=art(n)
+}
+function render(){
+$('intro').textContent=d.intro;$('note').textContent=d.note;$('signature').textContent=d.signature;
+picture($('cover'),d.cover,0);$('cards').replaceChildren();
+d.memories.forEach((m,i)=>{
+let f=document.createElement('figure');picture(f,m.image,i+1);
+for(let [tag,v] of [['figcaption',m.title],['p',m.body]]){let el=document.createElement(tag);el.textContent=v;f.append(el)}
+$('cards').append(f)
+});
+$('edit').hidden=d.gift
+}
+function show(id){
+if(typeof stopAlbum==="function")stopAlbum();
+document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);
+document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===id));
+window.scrollTo(0,0);if(id==="album")startAlbum();
+}
+$('unlock').onsubmit=e=>{
+e.preventDefault();
+if($('name').value!=='ELIZABETH MAWISO'){$('error').textContent='Try again, love. Full name, all capitals, one space.';return}
+$('name').value='';$('gate').hidden=true;$('book').hidden=false;render();reset();show('welcome')
+};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+let timer;
+function reset(){
+clearTimeout(timer);$('board').replaceChildren();
+let deck=Array.from('🌷🐈🍓🌙💌🧸'.repeat(2)),first=null,busy=false,moves=0,pairs=0;
+for(let i=11;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+function score(){ $('score').textContent=pairs===6?d.prize:pairs+' / 6 pairs  ·  '+moves+' tries' }
+score();
+deck.forEach((symbol,i)=>{
+let b=document.createElement('button');$('board').append(b);
+function hide(){b.className='';b.textContent='♡';b.setAttribute('aria-label','Card '+(i+1))}
+hide();b.onclick=()=>{
+if(busy||b.className)return;
+b.className='open';b.textContent=symbol;b.setAttribute('aria-label',symbol);
+if(!first){first={symbol,b,hide};return}
+moves++;let prev=first;first=null;
+if(prev.symbol===symbol){pairs++;prev.b.classList.add('matched');b.classList.add('matched')}
+else{busy=true;timer=setTimeout(()=>{prev.hide();hide();busy=false},850)}
+score()
+}
+})
+}
+$('reset').onclick=reset;
+let pending=0;
+function field(parent,obj,key,label,rows){
+let l=document.createElement('label'),input=document.createElement(rows?'textarea':'input');
+l.textContent=label;l.append(input);parent.append(l);input.value=obj[key]||'';
+if(rows)input.rows=rows;
+input.oninput=()=>obj[key]=input.value
+}
+function photo(parent,obj,key,label){
+let l=document.createElement('label'),file=document.createElement('input'),img=new Image(),clear=document.createElement('button');
+file.type='file';file.accept='image/jpeg,image/png,image/webp';l.textContent=label;l.append(file);clear.type='button';clear.textContent='Remove photo';parent.append(l,img,clear);
+function update(){img.hidden=clear.hidden=!obj[key];if(obj[key])img.src=obj[key]}
+update();clear.onclick=()=>{obj[key]='';file.value='';update()};
+file.onchange=async()=>{
+let f=file.files[0];if(!f)return;
+pending++;file.disabled=clear.disabled=true;
+let url=URL.createObjectURL(f);
+try{
+let source=new Image();source.src=url;await source.decode();
+let canvas=document.createElement('canvas'),ratio=Math.min(1,1280/Math.max(source.width,source.height));
+canvas.width=Math.max(1,Math.round(source.width*ratio));canvas.height=Math.max(1,Math.round(source.height*ratio));
+canvas.getContext('2d').drawImage(source,0,0,canvas.width,canvas.height);
+obj[key]=canvas.toDataURL('image/jpeg',.87);update();$('status').textContent=''
+}catch{alert('Please try a JPEG, PNG or WebP photo.')}
+finally{URL.revokeObjectURL(url);pending--;file.disabled=clear.disabled=false}
+}
+}
+function fields(){
+let box=$('fields');box.replaceChildren();
+field(box,draft,'intro','Welcome message',3);photo(box,draft,'cover','Cover photo');
+field(box,draft,'note','Your letter',8);field(box,draft,'signature','Sign off');field(box,draft,'prize','Game surprise',2);
+draft.memories.forEach((m,i)=>{
+let group=document.createElement('fieldset');box.append(group);
+field(group,m,'title','Memory '+(i+1));field(group,m,'body','Caption',3);photo(group,m,'image','Photo');
+if(draft.memories.length>1){let remove=document.createElement('button');remove.type='button';remove.textContent='Remove memory';remove.onclick=()=>{draft.memories.splice(i,1);fields()};group.append(remove)}
+})
+}
+$('edit').onclick=()=>{draft=structuredClone(d);fields();$('status').textContent='';$('editor').showModal()};
+$('add').onclick=()=>{draft.memories.push({title:'',body:''});fields();$('fields').lastChild.querySelector('input').focus()};
+$('close').onclick=()=>$('editor').close();
+function apply(){
+if(pending){$('status').textContent='Please wait for photos to finish loading.';return false}
+d=structuredClone(draft);render();reset();return true
+}
+$('custom').onsubmit=e=>{e.preventDefault();if(apply())$('editor').close()};
+function download(gift){
+if(!apply())return;
+let json=JSON.stringify({...d,gift}).replaceAll('<','\\u003c');
+let html='<!doctype html>'+original.replace(/(<script type="application\/json" id="data">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+json+b);
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));a.download=gift?'For-Elizabeth.html':'Our-2026-Editor.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);$('status').textContent='Download requested. Check your Downloads folder.'
+}
+$('save').onclick=()=>download(true);$('backup').onclick=()=>download(false);
+</script><script>
+let albumTimer,albumIndex=0,albumPlaying=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stopAlbum(){clearTimeout(albumTimer)}
+function drawAlbum(){
+stopAlbum();
+let m=d.memories[albumIndex],scene=$('scene');scene.classList.remove('flipping');scene.replaceChildren();
+let label=document.createElement('small');label.textContent='Our memories · 2026';
+let title=document.createElement('h3');title.textContent=m.title;
+let f=document.createElement('figure');picture(f,m.image,albumIndex);
+let caption=document.createElement('figcaption');caption.textContent=m.body;f.append(caption);
+let stamp=document.createElement('span');stamp.className='stamp';stamp.textContent='B + E ♥';
+scene.append(label,title,f,stamp);void scene.offsetWidth;scene.classList.add('flipping');
+$('pagecount').textContent=(albumIndex+1)+' / '+d.memories.length;
+$('jump').value=albumIndex;$('pause').textContent=albumPlaying?'Pause':'Play';
+$('prev').disabled=albumIndex===0;
+$('next').textContent=albumIndex===d.memories.length-1?'Read my letter ♥':'→';
+if(albumPlaying&&!$('album').hidden)albumTimer=setTimeout(()=>{if(albumIndex<d.memories.length-1){albumIndex++;drawAlbum()}else{albumPlaying=false;$('pause').textContent='Replay'}},6000)
+}
+function startAlbum(){
+$('jump').replaceChildren();
+d.memories.forEach((m,i)=>{let o=document.createElement('option');o.value=i;o.textContent=(i+1)+' · '+m.title;$('jump').append(o)});
+drawAlbum()
+}
+$('prev').onclick=()=>{albumIndex=Math.max(0,albumIndex-1);drawAlbum()};
+$('next').onclick=()=>{if(albumIndex===d.memories.length-1)show('letter');else{albumIndex++;drawAlbum()}};
+$('pause').onclick=()=>{if(albumIndex===d.memories.length-1&&!albumPlaying)albumIndex=0;albumPlaying=!albumPlaying;drawAlbum()};
+$('jump').onchange=e=>{albumIndex=+e.target.value;drawAlbum()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAlbum();else if(!$('album').hidden)drawAlbum()});
+</script>
+</html>
+
